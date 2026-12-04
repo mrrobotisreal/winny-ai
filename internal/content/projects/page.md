@@ -12,13 +12,13 @@ Generated from the winapps.io content layer (winapps_next/content) by `npm run e
 - Only the projects listed here exist; if asked about any other project, say it is not on the site.
 
 ## Search Keywords
-`projects`, `apps`, `Media Manipulator`, `Сумрак`, `CreaTV`, `MM Admin`, `Finance Flow`, `MP3 Drive Player`, `Journey App`, `Voizy`, `Quantum River`, `Text Formatter`, `Aspire To Expand`
+`projects`, `apps`, `Media Manipulator`, `Сумрак`, `MM Admin`, `CreaTV`, `Finance Flow`, `MP3 Drive Player`, `Journey App`, `Voizy`, `Quantum River`, `Text Formatter`, `Aspire To Expand`
 
 ## Important Links
 - https://www.winapps.io/projects/media-manipulator
 - https://www.winapps.io/projects/sumrak
-- https://www.winapps.io/projects/creatv
 - https://www.winapps.io/projects/mm-admin
+- https://www.winapps.io/projects/creatv
 - https://www.winapps.io/projects/finance-flow
 - https://www.winapps.io/projects/mp3-drive-player
 - https://www.winapps.io/projects/journey-app
@@ -28,8 +28,8 @@ Generated from the winapps.io content layer (winapps_next/content) by `npm run e
 
 - Media Manipulator (hero, shipped): 95+ browser media tools, a video editor, an SVG animator and a photo editor, on GPU servers I run myself.
 - Сумрак (Sumrak) (flagship, active): An offline-first Russian-learning app built for one student: me.
+- MM Admin (flagship, active): Media Manipulator's command center: web dashboards, an Android app and a monitor that rings when it breaks.
 - CreaTV (flagship, paused): A creator-first video platform, built as twenty-plus services.
-- MM Admin (standard, active): Media Manipulator's admin panel on my phone, and a monitor that rings when it breaks.
 - Finance Flow (standard, shipped): Budget planning and investment goals with AI insights.
 - MP3 Drive Player (standard, shipped): A language-learning audio player for Pimsleur-style courses, with stats, games and chat.
 - JourneyApp.me (standard, shipped): An iOS journaling app in Swift and SwiftUI, with a web companion.

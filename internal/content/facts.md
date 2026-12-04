@@ -10,6 +10,7 @@
 - Past role (ended Jan 2022): Full-stack Software Engineer at Double Raven Solutions LLC, Jun 2020 – Jan 2022.
 - Project: Media Manipulator (shipped): 95+ browser media tools, a video editor, an SVG animator and a photo editor, on GPU servers I run myself.
 - Project: Сумрак (Sumrak) (active): An offline-first Russian-learning app built for one student: me.
+- Project: MM Admin (active): Media Manipulator's command center: web dashboards, an Android app and a monitor that rings when it breaks.
 - Project: CreaTV (paused): A creator-first video platform, built as twenty-plus services.
 - Languages he is learning: Russian (B1, studying), Ukrainian (studying), Hebrew (studying).
 - Mirror Inc.: the contract ended in Aug 2025. Mirror is a past role only.

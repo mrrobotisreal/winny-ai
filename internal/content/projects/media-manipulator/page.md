@@ -186,9 +186,9 @@ It is built to be measured, not trusted. Every build has a prompt version: the c
 
 A Go API (Gin, pgx, Redis) with roughly 180 routes, Postgres with versioned migrations, presigned S3 uploads for large video, a job manager with polling and server-sent events, tiered quotas with per-route rate limits (a job the server refuses or that fails gives its daily unit back), Stripe billing for the Premium tier, user-selectable data retention with export and delete, transactional email through Resend, a public status page fed by a health endpoint, Prometheus metrics, and FFmpeg, ImageMagick, ExifTool, Poppler and friends behind it. It runs as a systemd service on a headless Ubuntu workstation behind nginx and Cloudflare, with 900+ Go tests.
 
-## MM Admin: monitoring in my pocket
+## MM Admin: dashboards, alerts and a monitor
 
-Behind the site sits MM Admin, a private Android app that carries every section of the analytics admin panel, and a monitor inside the analytics service that evaluates 70 rules every minute. A Critical incident rings the phone through Do Not Disturb until it is acknowledged; sign-ups and new subscribers arrive through a transactional outbox from the API, and daily, evening, weekly and monthly recaps sum it all up. A Cloudflare Worker outside the server is built to raise the alarm when the server itself is gone.
+Behind the site sits MM Admin, the admin system I run it with: the web analytics dashboards, an Android app that carries the same dashboards and receives the alerts, and a monitor inside the analytics service that evaluates 70 rules every minute. A Critical incident rings the phone through Do Not Disturb until it is acknowledged; sign-ups and new subscribers arrive through a transactional outbox from the API, and daily, evening, weekly and monthly recaps sum it all up. A Cloudflare Worker outside the server is built to raise the alarm when the server itself is gone.
 
 - [Read the MM Admin case study](https://www.winapps.io/projects/mm-admin)
 

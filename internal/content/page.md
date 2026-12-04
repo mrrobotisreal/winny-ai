@@ -9,10 +9,10 @@ Generated from the winapps.io content layer (winapps_next/content) by `npm run e
 
 ## Winny Notes
 - Home page: hero, the Media Manipulator feature with its launch film, flagship projects, work history, more projects, writing, skills.
-- What Mitch is building now: Media Manipulator. Flagships: Сумрак, and CreaTV (on hold).
+- What Mitch is building now: Media Manipulator. Flagships: Сумрак, MM Admin (Media Manipulator's web dashboards, Android app and monitor), and CreaTV (on hold).
 
 ## Search Keywords
-`home`, `Mitchell Wintrow`, `Mitch Wintrow`, `WinApps`, `Media Manipulator`, `Сумрак`, `CreaTV`, `MM Admin`, `Finance Flow`, `MP3 Drive Player`, `Journey App`, `Voizy`
+`home`, `Mitchell Wintrow`, `Mitch Wintrow`, `WinApps`, `Media Manipulator`, `Сумрак`, `MM Admin`, `CreaTV`, `Finance Flow`, `MP3 Drive Player`, `Journey App`, `Voizy`
 
 ## Important Links
 - https://www.winapps.io/projects/media-manipulator
