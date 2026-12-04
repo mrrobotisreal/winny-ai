@@ -133,6 +133,8 @@ Privacy: EXIF, GPS, IPTC and XMP removal; face blur; text and PII redaction; obj
 
 Seven of the tools are recent AI additions: upscale, blur faces, redact text, remove object, clean voice, remove background noise and remove vocals.
 
+The home page is a converter of its own: drop a file and the options panel switches by type. An image can be converted or scanned to a searchable PDF or Word file; audio can be converted or transcribed; a video can be converted, transcribed, packaged for streaming, have its audio extracted or be compressed, each mode running the same options as the tool's own page on the file already dropped.
+
 ## AI on hardware I run
 
 The AI tools run on my own GPU server, so no user file is sent to a third-party model provider. Transcription and captions use Whisper; caption translation uses a TranslateGemma model served by Ollama; video restoration offers six models side by side; image restoration combines upscalers with face-restoration and pre-cleaning models; document scanning turns printed pages into a searchable PDF through Tesseract and transcribes handwriting with a vision model that flags uncertain passages instead of guessing. A VRAM-aware scheduler splits jobs across two GPUs. Every tool that runs a model counts against its own daily AI allowance, kept apart from the everyday one so the two add up: Premium's 300 everyday and 100 AI jobs are 400 jobs a day (3, 10 and 200 AI jobs without an account, on a free account and on Pro), and the nav shows both meters side by side.
