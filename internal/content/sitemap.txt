@@ -22,6 +22,7 @@
 /projects/finance-flow | Finance Flow | internal/content/projects/finance-flow/page.md
 /projects/journey-app | JourneyApp.me | internal/content/projects/journey-app/page.md
 /projects/media-manipulator | Media Manipulator | internal/content/projects/media-manipulator/page.md
+/projects/mm-admin | MM Admin | internal/content/projects/mm-admin/page.md
 /projects/mp3-drive-player | MP3 Drive Player | internal/content/projects/mp3-drive-player/page.md
 /projects/sumrak | Сумрак (Sumrak) | internal/content/projects/sumrak/page.md
 /projects/text-formatter/privacy-policy | Privacy Policy | internal/content/projects/text-formatter/privacy-policy/page.md

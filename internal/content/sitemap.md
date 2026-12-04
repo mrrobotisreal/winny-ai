@@ -26,6 +26,7 @@ Maps each live winapps.io route to its markdown doc under `internal/content/**`.
 - `/projects/finance-flow` -> `internal/content/projects/finance-flow/page.md` (Finance Flow)
 - `/projects/journey-app` -> `internal/content/projects/journey-app/page.md` (JourneyApp.me)
 - `/projects/media-manipulator` -> `internal/content/projects/media-manipulator/page.md` (Media Manipulator)
+- `/projects/mm-admin` -> `internal/content/projects/mm-admin/page.md` (MM Admin)
 - `/projects/mp3-drive-player` -> `internal/content/projects/mp3-drive-player/page.md` (MP3 Drive Player)
 - `/projects/sumrak` -> `internal/content/projects/sumrak/page.md` (Сумрак (Sumrak))
 - `/projects/text-formatter/privacy-policy` -> `internal/content/projects/text-formatter/privacy-policy/page.md` (Privacy Policy)

@@ -12,7 +12,7 @@ Generated from the winapps.io content layer (winapps_next/content) by `npm run e
 - Never state dollar figures or revenue numbers.
 
 ## Search Keywords
-`projects/media-manipulator`, `Media Manipulator`, `Go`, `Gin`, `Postgres`, `Redis`, `FFmpeg`, `ImageMagick`, `NVENC`, `Next.js`, `React`, `TypeScript`, `Tailwind`, `WebGL2`, `Web Audio`, `Zod`, `WebCodecs`, `mediabunny`, `anime.js`, `NumPy`, `OpenCV`, `LaMa`, `Stripe`, `Whisper`, `Real-ESRGAN`, `Demucs`, `Ollama`, `Chatterbox`, `Qwen3-TTS`, `FastAPI`, `rubberband`, `S3`, `Firebase Auth`, `Expo`, `React Native`, `Redux Toolkit`, `Firebase Cloud Messaging`, `Crashlytics`, `Vercel`, `nginx`, `Cloudflare`, `Darkroom`, `Content Studio`, `video editor`, `media converter`, `AI restoration`, `document scan`
+`projects/media-manipulator`, `Media Manipulator`, `Go`, `Gin`, `Postgres`, `Redis`, `FFmpeg`, `ImageMagick`, `NVENC`, `Next.js`, `React`, `TypeScript`, `Tailwind`, `WebGL2`, `Web Audio`, `Zod`, `WebCodecs`, `mediabunny`, `anime.js`, `NumPy`, `OpenCV`, `LaMa`, `Stripe`, `Whisper`, `Real-ESRGAN`, `Demucs`, `Ollama`, `Chatterbox`, `Qwen3-TTS`, `FastAPI`, `rubberband`, `S3`, `Firebase Auth`, `Expo`, `React Native`, `Redux Toolkit`, `Firebase Cloud Messaging`, `Crashlytics`, `Vercel`, `nginx`, `Cloudflare`, `Cloudflare Workers`, `Prometheus`, `TanStack Query`, `Zustand`, `Darkroom`, `Content Studio`, `video editor`, `media converter`, `AI restoration`, `document scan`
 
 ## Important Links
 - https://www.media-manipulator.com
@@ -186,6 +186,12 @@ It is built to be measured, not trusted. Every build has a prompt version: the c
 
 A Go API (Gin, pgx, Redis) with roughly 180 routes, Postgres with versioned migrations, presigned S3 uploads for large video, a job manager with polling and server-sent events, tiered quotas with per-route rate limits (a job the server refuses or that fails gives its daily unit back), Stripe billing for the Premium tier, user-selectable data retention with export and delete, transactional email through Resend, a public status page fed by a health endpoint, Prometheus metrics, and FFmpeg, ImageMagick, ExifTool, Poppler and friends behind it. It runs as a systemd service on a headless Ubuntu workstation behind nginx and Cloudflare, with 900+ Go tests.
 
+## MM Admin: monitoring in my pocket
+
+Behind the site sits MM Admin, a private Android app that carries every section of the analytics admin panel, and a monitor inside the analytics service that evaluates 70 rules every minute. A Critical incident rings the phone through Do Not Disturb until it is acknowledged; sign-ups and new subscribers arrive through a transactional outbox from the API, and daily, evening, weekly and monthly recaps sum it all up. A Cloudflare Worker outside the server is built to raise the alarm when the server itself is gone.
+
+- [Read the MM Admin case study](https://www.winapps.io/projects/mm-admin)
+
 ## Accounts, Premium and Pro
 
 Accounts use Firebase Auth: you can sign in with Google, Apple or email, with password reset by email and linking when one address has several sign-in methods. The account screen has tabs for history, projects, billing, privacy and data, and profile; users can export their data or delete their account, share a result through an expiring, revocable link, and choose which emails they get. Guests get a browser-side Recent history. Premium is 8 USD or 8 EUR a month, or 80 USD or 80 EUR a year, through Stripe, and brings larger files, more jobs and exports, output up to 2160p, and priority on the GPU queue. Cancelling keeps Premium until the end of the paid period, with a clear end date and an offer to stay.
@@ -206,7 +212,7 @@ Next.js App Router on Vercel, React 19, Tailwind 4, Radix, TanStack Query, Zusta
 
 ## Tech
 
-Go, Gin, Postgres, Redis, FFmpeg, ImageMagick, NVENC, Next.js, React, TypeScript, Tailwind, WebGL2, Web Audio, Zod, WebCodecs, mediabunny, anime.js, NumPy, OpenCV, LaMa, Stripe, Whisper, Real-ESRGAN, Demucs, Ollama, Chatterbox, Qwen3-TTS, FastAPI, rubberband, S3, Firebase Auth, Expo, React Native, Redux Toolkit, Firebase Cloud Messaging, Crashlytics, Vercel, nginx, Cloudflare
+Go, Gin, Postgres, Redis, FFmpeg, ImageMagick, NVENC, Next.js, React, TypeScript, Tailwind, WebGL2, Web Audio, Zod, WebCodecs, mediabunny, anime.js, NumPy, OpenCV, LaMa, Stripe, Whisper, Real-ESRGAN, Demucs, Ollama, Chatterbox, Qwen3-TTS, FastAPI, rubberband, S3, Firebase Auth, Expo, React Native, Redux Toolkit, Firebase Cloud Messaging, Crashlytics, Vercel, nginx, Cloudflare, Cloudflare Workers, Prometheus, TanStack Query, Zustand
 
 ## Links
 
