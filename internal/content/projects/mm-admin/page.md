@@ -13,7 +13,7 @@ Generated from the winapps.io content layer (winapps_next/content) by `npm run e
 - Never state dollar figures or revenue numbers.
 
 ## Search Keywords
-`projects/mm-admin`, `MM Admin`, `TypeScript`, `Next.js`, `Tailwind CSS`, `Magic UI`, `Expo`, `React Native`, `Expo Router`, `NativeWind`, `TanStack Query`, `Zustand`, `MMKV`, `Zod`, `Reanimated`, `d3`, `Kotlin`, `Firebase Auth`, `Firebase Cloud Messaging`, `Crashlytics`, `EAS Update`, `Go`, `Postgres`, `Prometheus`, `Cloudflare Workers`, `Resend`, `Media Manipulator admin`, `admin app`, `monitoring`, `alerts`, `alarm`, `watchdog`, `analytics panel`, `recaps`
+`projects/mm-admin`, `MM Admin`, `TypeScript`, `Next.js`, `Tailwind CSS`, `Magic UI`, `Expo`, `React Native`, `Expo Router`, `NativeWind`, `TanStack Query`, `Zustand`, `MMKV`, `Zod`, `Reanimated`, `d3`, `Kotlin`, `Firebase Auth`, `Firebase Cloud Messaging`, `Crashlytics`, `EAS Update`, `Go`, `OpenRouter`, `Postgres`, `Prometheus`, `Cloudflare Workers`, `Resend`, `Media Manipulator admin`, `admin app`, `monitoring`, `alerts`, `alarm`, `watchdog`, `analytics panel`, `recaps`, `Palantir`, `AI assistant`, `Claude Code prompts`
 
 ## Important Links
 - https://www.winapps.io/projects/media-manipulator
@@ -30,7 +30,7 @@ Generated from the winapps.io content layer (winapps_next/content) by `npm run e
 - Dates: Nov 2026 – Present
 - Page: https://www.winapps.io/projects/mm-admin
 
-MM Admin is how I run Media Manipulator: one system with three parts. The web admin panel is the primary workspace, with every dashboard, from live traffic, tools and revenue to funnels, heatmaps, Web Vitals, reviews, feedback and AI insights. The Android app carries those same dashboards in my pocket and is where the alerts land. And a monitor inside the analytics service watches the whole product: seventy rules run every minute against the database, the metrics and the server itself, and when one finds something Critical the phone rings through Do Not Disturb and keeps ringing until I acknowledge it.
+MM Admin is how I run Media Manipulator: one system with three parts. The web admin panel is the primary workspace, with every dashboard, from live traffic, tools and revenue to funnels, heatmaps, Web Vitals, reviews, feedback and AI insights, plus Palantir, an assistant I can ask about any of it. The Android app carries those same dashboards in my pocket and is where the alerts land. And a monitor inside the analytics service watches the whole product: seventy rules run every minute against the database, the metrics and the server itself, and when one finds something Critical the phone rings through Do Not Disturb and keeps ringing until I acknowledge it.
 
 It is private and built for one user; the app is sideloaded, not on any store. The same analytics service now also measures this portfolio, so one switch, on the web or on the phone, moves every chart between Media Manipulator and WinApps.
 
@@ -89,6 +89,20 @@ The web admin panel is where the deep work happens, a Next.js app on a large scr
 
 The monitor lives on the web as well: Alerts with the incident list and each incident's timeline, Recaps, Rules and settings, and Alert quality, so tuning a rule is as easy at a desk as on the phone. The panel and the app parse the same API with the same Zod schemas: a sync script copies the panel's schemas and helpers into the app, and the app's gates fail when the copy drifts. Both have a demo mode that answers every request from realistic sample data, which is how the film above was recorded.
 
+Palantir sits directly under the Overview in the panel's navigation: a full-width page where I ask questions in plain words and the answer streams in as it is written, with a chart or a table where one helps, and every conversation kept in a searchable list beside it. On every other page Palantir is one click away: a small stone in the corner, or Command-J, opens a quick panel that already holds the numbers behind the page's charts, and shows exactly what it will send before I ask.
+
+## Palantir: ask it anything about the product
+
+Palantir is the assistant I built into the panel for the questions no dashboard was designed for. Which tools had the most failed jobs last week, and why? What did the visitor who hit that export error actually do? Where in the code does an export decide it failed? It answers by reading, not guessing: the same datasets the dashboards use, read-only SQL through a database role that Postgres itself refuses to show an email address, the server's metrics, and the code of all seven Media Manipulator repositories at the latest commit on main. Every answer shows what it looked at, from the query and its purpose to the exact file, line range and commit it read, with a link to GitHub, so I can check any number it gives me.
+
+When the answer is a change to the code, Palantir does not touch the code. It drafts the ticket and the session prompt for Claude Code in this workspace's own format, numbered in the right tracker, and one button copies a single paste that tells Claude Code where to save both files and then carries out the prompt. I choose the model and the effort for each question, and every answer has a spending limit, two dollars unless I raise it, that stops it cleanly with the reason shown. Reads of one person's data expire after 13 months, and Palantir sends no analytics of its own.
+
+- Streams over server-sent events and picks up where it left off after a dropped connection
+- Charts and tables inline in the answer, each citing the reads it was drawn from
+- A Prompts page for every Claude Code draft, and a Sources page with the state of each repository
+- A quick panel on every dashboard that sends the page's own numbers with the question, holds back single sessions, visitors, reviews and feedback, and lists exactly what it sends
+- A demo mode that replays realistic conversations as live streams, for recording films
+
 ## First-party analytics for two sites
 
 Under all of it is Media Manipulator's own analytics service in Go and Postgres: consent-gated events from the website and the Android app, rollups, funnels, cohorts, heatmaps and Web Vitals. It now serves two properties, Media Manipulator and this portfolio. The server stamps the property from the write key or the request's origin and never trusts the client to say which site it is, and anything that does not ask for a property gets Media Manipulator, so every existing number stayed exactly as it was.
@@ -101,7 +115,7 @@ Builds are local and the release is a sideloaded APK; JavaScript changes ship ov
 
 ## Tech
 
-TypeScript, Next.js, Tailwind CSS, Magic UI, Expo, React Native, Expo Router, NativeWind, TanStack Query, Zustand, MMKV, Zod, Reanimated, d3, Kotlin, Firebase Auth, Firebase Cloud Messaging, Crashlytics, EAS Update, Go, Postgres, Prometheus, Cloudflare Workers, Resend
+TypeScript, Next.js, Tailwind CSS, Magic UI, Expo, React Native, Expo Router, NativeWind, TanStack Query, Zustand, MMKV, Zod, Reanimated, d3, Kotlin, Firebase Auth, Firebase Cloud Messaging, Crashlytics, EAS Update, Go, OpenRouter, Postgres, Prometheus, Cloudflare Workers, Resend
 
 ## Links
 
