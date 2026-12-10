@@ -12,7 +12,7 @@ Generated from the winapps.io content layer (winapps_next/content) by `npm run e
 - Never state dollar figures or revenue numbers.
 
 ## Search Keywords
-`projects/media-manipulator`, `Media Manipulator`, `Go`, `Gin`, `Postgres`, `Redis`, `FFmpeg`, `ImageMagick`, `NVENC`, `Next.js`, `React`, `TypeScript`, `Tailwind`, `WebGL2`, `Web Audio`, `Zod`, `WebCodecs`, `mediabunny`, `anime.js`, `NumPy`, `OpenCV`, `LaMa`, `Stripe`, `Whisper`, `Real-ESRGAN`, `Demucs`, `Ollama`, `Chatterbox`, `Qwen3-TTS`, `FastAPI`, `rubberband`, `S3`, `Firebase Auth`, `Expo`, `React Native`, `Redux Toolkit`, `Firebase Cloud Messaging`, `Crashlytics`, `Vercel`, `nginx`, `Cloudflare`, `Cloudflare Workers`, `Prometheus`, `TanStack Query`, `Zustand`, `Darkroom`, `Content Studio`, `video editor`, `media converter`, `AI restoration`, `document scan`, `MCP`, `AI app connector`, `Claude connector`, `ChatGPT connector`
+`projects/media-manipulator`, `Media Manipulator`, `Go`, `Gin`, `Postgres`, `Redis`, `FFmpeg`, `ImageMagick`, `NVENC`, `Next.js`, `React`, `TypeScript`, `Tailwind`, `WebGL2`, `Web Audio`, `Zod`, `WebCodecs`, `mediabunny`, `anime.js`, `NumPy`, `OpenCV`, `LaMa`, `HarfBuzz`, `Skia`, `Stripe`, `Whisper`, `Real-ESRGAN`, `Demucs`, `Ollama`, `Chatterbox`, `Qwen3-TTS`, `FastAPI`, `rubberband`, `S3`, `Firebase Auth`, `Expo`, `React Native`, `Redux Toolkit`, `Firebase Cloud Messaging`, `Crashlytics`, `Vercel`, `nginx`, `Cloudflare`, `Cloudflare Workers`, `Prometheus`, `TanStack Query`, `Zustand`, `Darkroom`, `Content Studio`, `video editor`, `media converter`, `AI restoration`, `document scan`, `MCP`, `AI app connector`, `Claude connector`, `ChatGPT connector`
 
 ## Important Links
 - https://www.media-manipulator.com
@@ -48,7 +48,7 @@ The AI tools (restoration, upscaling, transcription, video summaries, document s
 | Pro Motion exports a day | 150 |
 | Aperture adjustment types | 27 |
 | Aperture mask kinds | 6 |
-| Aperture golden renders | 126 |
+| Aperture golden renders | 150 |
 | AI models served | 15+ |
 | Voice languages | 23 |
 | API routes | ~180 |
@@ -58,7 +58,7 @@ The AI tools (restoration, upscaling, transcription, video summaries, document s
 
 Media Manipulator started as a converter and became a media workbench. It has 95+ single-purpose tools for images, video and audio, each with its own page, plus Darkroom, a multi-track video editor that runs in a browser tab. Files are processed on servers I run. No account is needed for the standard tools, and guests' files are deleted within 24 hours; signed-in users choose their own retention, from 24 hours to 2 years.
 
-Motion, an SVG animation editor in beta, sits beside Darkroom: it turns an SVG into layers on a keyframe timeline and exports animated SVG, Lottie, React, JavaScript, Flutter or GIF straight from the browser. Aperture, a photo editor in beta, completes the set with adjustment layers, masks and healing, exported at full resolution on the server.
+Motion, an SVG animation editor in beta, sits beside Darkroom: it turns an SVG into layers on a keyframe timeline and exports animated SVG, Lottie, React, JavaScript, Flutter or GIF straight from the browser. Aperture, a photo editor in beta, completes the set with adjustment layers, masks, healing and text layers, exported at full resolution on the server.
 
 The site is available in 18 languages, 4 reviewed. Every tool's name and one-line description, the Pricing, Account and Voices pages and the site chrome are translated in all 18; every tool page is translated in full in all 18, down to the worked examples and FAQ (the Aperture photo pages are still being finished in a few languages), and English, Ukrainian, Russian and German are reviewed by native speakers. Hebrew, Spanish for Spain and Latin America, French, Italian, Portuguese for Portugal and Brazil, Japanese, Simplified and Traditional Chinese, Korean, Arabic, Hindi and Vietnamese are machine-translated and stay out of search engines (noindex, no hreflang) until a native speaker signs each one off; a tool page whose body would fall back to English is never indexed under a translated address. Two of the languages are right to left, and a key-parity test keeps any translation from silently lagging. It is a CreaTV Ltd. product, and Darkroom is embedded directly in CreaTV Studio.
 
@@ -112,10 +112,13 @@ The adjustment set covers exposure, brightness and contrast, a luminance-weighte
 
 Layers are limited by masks of six kinds: linear gradient, radial, brush, luminosity range, CIE Lab colour range, and an AI subject selection, folded with add, subtract or intersect and then feathered with a Gaussian. The subject mask and the Heal tool run on my own GPU (rembg and LaMa), so a photo never goes to a third-party service. Geometry is one inverse-mapped resample for crop, straighten, flip and four-corner perspective. Eighteen built-in looks, browser-stored user presets with JSON import and export, and a batch apply that renders one project per photo and zips the results complete the workflow. Photoshop files (PSD and PSB) open as one flattened picture: the server's ImageMagick reads the composite Photoshop stored in the file, a file saved without Maximize Compatibility is refused with a clear message, and the API checks at start-up that its ImageMagick has a PSD reader before it accepts one.
 
+Text layers live in a second mode, Compose, beside Develop, in the same layer stack. The browser shapes the text once with HarfBuzz (compiled to WebAssembly) and the Unicode bidi algorithm, so Arabic and Hebrew run right to left, Devanagari conjuncts and Arabic joins form, and Cyrillic, Greek, Chinese and Korean fall back to bundled Noto faces when the chosen font lacks them; the glyph outlines are then stored in the document, and every renderer only fills those paths, so the export can never wrap or substitute a font differently from the preview. Each layer has a box you move, resize and rotate on the photo, 28 font families, outline, shadow and a background box, plus an opacity, a blend mode and a mask like any adjustment. On save the Go API re-derives every outline from the same font files and refuses a document whose paths do not match, the server fills them with Skia at 8x supersampling, and eight text goldens across Latin, Cyrillic, Arabic, Hebrew, Devanagari and CJK keep the browser's preview within a written tolerance of the export. Medi can add and change text too, through two more closed operations.
+
 Accounts decide what persists and what costs the server, not what the editor can do: projects are 5, 50 or unlimited by plan, export size is 12 megapixels on Free and up to 120 on Premium and Pro, and batches are 3, 10 or 25 photos. Without an account one photo lives in the browser, and only the export, subject mask or heal uploads it for that job. The 24 adjustment pages on the site each open the editor with that panel in front, and a tutorial and a changelog entry document the beta.
 
 - One document, three renderers: TypeScript reference, WebGL2 preview, NumPy/OpenCV export
-- 126 golden renders keep the browser and the server within documented tolerances
+- 150 golden renders keep the browser and the server within documented tolerances
+- Text shaped once in the browser with HarfBuzz; stored outlines make the preview and the export match, in any script
 - Six mask kinds, including a CIE Lab colour range and an AI subject selection on my own GPU
 - Export size and batch size follow the plan table, served live from the tier API
 
@@ -222,7 +225,7 @@ Next.js App Router on Vercel, React 19, Tailwind 4, Radix, TanStack Query, Zusta
 
 ## Tech
 
-Go, Gin, Postgres, Redis, FFmpeg, ImageMagick, NVENC, Next.js, React, TypeScript, Tailwind, WebGL2, Web Audio, Zod, WebCodecs, mediabunny, anime.js, NumPy, OpenCV, LaMa, Stripe, Whisper, Real-ESRGAN, Demucs, Ollama, Chatterbox, Qwen3-TTS, FastAPI, rubberband, S3, Firebase Auth, Expo, React Native, Redux Toolkit, Firebase Cloud Messaging, Crashlytics, Vercel, nginx, Cloudflare, Cloudflare Workers, Prometheus, TanStack Query, Zustand
+Go, Gin, Postgres, Redis, FFmpeg, ImageMagick, NVENC, Next.js, React, TypeScript, Tailwind, WebGL2, Web Audio, Zod, WebCodecs, mediabunny, anime.js, NumPy, OpenCV, LaMa, HarfBuzz, Skia, Stripe, Whisper, Real-ESRGAN, Demucs, Ollama, Chatterbox, Qwen3-TTS, FastAPI, rubberband, S3, Firebase Auth, Expo, React Native, Redux Toolkit, Firebase Cloud Messaging, Crashlytics, Vercel, nginx, Cloudflare, Cloudflare Workers, Prometheus, TanStack Query, Zustand
 
 ## Links
 
