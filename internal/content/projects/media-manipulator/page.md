@@ -31,7 +31,7 @@ Generated from the winapps.io content layer (winapps_next/content) by `npm run e
 
 Media Manipulator converts, compresses, trims, transcribes, restores and edits images, video and audio in the browser, with the heavy work done on my own GPU servers so large files and AI models are no problem. Darkroom, its multi-track timeline editor, brings colour grading, chroma key, keyframes, transitions, titles and captions to a web page and exports through ffmpeg with preview-to-export parity.
 
-The AI tools (restoration, upscaling, transcription, video summaries, document scanning, face and PII redaction) run on hardware I operate. No user file goes to a third-party AI provider.
+The AI tools (restoration, upscaling, transcription, video summaries, document scanning, face and PII redaction) run on hardware I operate, and no user file goes to a third-party AI provider. The one outside model is Anthropic's Claude behind Medi, the optional assistant: it receives what you ask and, in an editor, a short project summary or a small preview, never the original files.
 
 ## In numbers
 
