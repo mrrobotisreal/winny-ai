@@ -101,6 +101,7 @@ Licensing is a design constraint, not an afterthought. GSAP is excluded because 
 - Daily Motion exports by plan: 2 without an account, 5 free, 30 Premium, 150 Pro. The export dialog locks each format a plan lacks and names the plan that adds it; the server stays the authority
 - Projects: browser-only drafts in IndexedDB, or account projects with revision-checked saves, autosave and a thumbnail
 - Plan table on the tool page rendered from the live tier API, so a retuned allowance needs no deploy
+- Six live examples on the tool page: each template is exported to animated SVG on the server and plays inline, and Open in Motion starts a new project on that template
 
 ## Aperture: a non-destructive photo editor
 
