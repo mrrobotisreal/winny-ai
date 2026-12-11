@@ -141,7 +141,7 @@ Privacy: EXIF, GPS, IPTC and XMP removal; face blur; text and PII redaction; obj
 
 Seven of the tools are recent AI additions: upscale, blur faces, redact text, remove object, clean voice, remove background noise and remove vocals.
 
-The home page is a converter of its own: drop a file and the options panel switches by type. An image can be converted or scanned to a searchable PDF or Word file; audio can be converted or transcribed; a video can be converted, transcribed, packaged for streaming, have its audio extracted or be compressed, each mode running the same options as the tool's own page on the file already dropped.
+The home page is a converter of its own: drop a file and the options panel switches by type. An image can be converted or scanned to a searchable PDF or Word file; audio can be converted or transcribed; a video can be converted, transcribed, packaged for streaming, have its audio extracted or be compressed, each mode running the same options as the tool's own page on the file already dropped. Below it, AI video restoration has its own card beside Darkroom's, and on the tools page: compare six restoration models on a short clip of your own, free, with the clip length and model count read live from the server rather than written into the page.
 
 ## AI on hardware I run
 
